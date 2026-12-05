@@ -434,9 +434,12 @@ def _trip_tab(meta: dict, key: str):
         st.button(f"📷 All {info['photos']:,} photos from this trip", key=f"{key}_tphotos",
                   width="stretch", disabled=busy, on_click=_queue_question,
                   args=(f"show photos from trip {trip_id}", f"📷 Photos: {short}", "photos"))
-    m_col, t_col = st.columns(2)
-    m_col.link_button("🗺️ Trip map", f"{ESC_MAP_URL}/map/{trip_id}", width="stretch")
-    t_col.link_button("🏔️ 3D terrain", f"{ESC_MAP_URL}/map3d/{trip_id}", width="stretch")
+    if trip_id in _replay_trip_ids():
+        m_col, t_col = st.columns(2)
+        m_col.link_button("🗺️ Trip map", f"{ESC_MAP_URL}/map/{trip_id}", width="stretch")
+        t_col.link_button("▶ Play trip", f"{ESC_MAP_URL}/map3d/{trip_id}/replay", width="stretch")
+    else:
+        st.link_button("🗺️ Trip map", f"{ESC_MAP_URL}/map/{trip_id}", width="stretch")
 
 
 def _file_tab(meta: dict):
@@ -717,7 +720,7 @@ def render_journal_magazine(response: str, day_photos: list[dict],
 
 @st.cache_data(ttl=300, show_spinner=False)
 def _replay_trip_ids() -> frozenset:
-    """Trips that have a 3D trip replay (built on the M3 by replay/build_package.py)."""
+    """Trips that have a 3D trip replay (built on the M3 by esc-mcp replay/build_all.py, kept on CORTEX)."""
     try:
         r = _api.get(f"{ESC_API_URL}/replay/trips", timeout=5)
         if r.status_code == 200:
@@ -728,9 +731,9 @@ def _replay_trip_ids() -> frozenset:
 
 
 def _render_map_link(trip_id: int):
-    """Render map buttons: 2D Leaflet map + 3D terrain viewer (+ ▶ Play Trip when the trip has a replay)."""
+    """Render map buttons: 2D Leaflet map (+ ▶ Play Trip when the trip has a 3D replay).
+    The old 🏔️ 3D Terrain viewer was retired 2026-12-05; the replay shows the same terrain, better."""
     map_url   = f"{ESC_MAP_URL}/map/{trip_id}"
-    map3d_url = f"{ESC_MAP_URL}/map3d/{trip_id}"
     replay_btn = ""
     if trip_id in _replay_trip_ids():
         replay_btn = (
@@ -747,11 +750,6 @@ def _render_map_link(trip_id: int):
         'background:rgba(59,130,246,0.15);border:1px solid rgba(59,130,246,0.5);'
         'border-radius:8px;color:#93c5fd;text-decoration:none;font-weight:600;font-size:15px;'
         '">🗺️ Open Trip Map</a>'
-        f'<a href="{map3d_url}" target="_blank" rel="noopener" style="'
-        'display:inline-block;padding:10px 22px;'
-        'background:rgba(139,92,246,0.15);border:1px solid rgba(139,92,246,0.5);'
-        'border-radius:8px;color:#c4b5fd;text-decoration:none;font-weight:600;font-size:15px;'
-        '">🏔️ 3D Terrain</a>'
         f'{replay_btn}'
         '</div>',
         unsafe_allow_html=True,
