@@ -243,15 +243,41 @@ def fetch_large_image(image_id: int) -> bytes | None:
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
+def _fetch_image_meta_cached(image_id: int) -> dict:
+    """Raises on failure, so st.cache_data never caches a miss."""
+    r = _api.get(f"{ESC_API_URL}/image/{image_id}/meta", timeout=15)
+    r.raise_for_status()
+    return r.json()
+
+
 def fetch_image_meta(image_id: int) -> dict | None:
-    """Fetch image metadata (filename, date, people, location). Cached so Load More is instant."""
-    try:
-        r = _api.get(f"{ESC_API_URL}/image/{image_id}/meta", timeout=5)
-        if r.status_code == 200:
-            return r.json()
-    except Exception:
-        pass
+    """Photo details for the 🔍 panel. Cached so Load More is instant. A failed or
+    slow fetch is NOT cached (it used to cache None for an hour, which left the
+    🔍 panel empty and 📍 disabled on some photos - Dad's email 2026-12-01);
+    it is tried again, and again on the next rerun."""
+    for _ in range(2):
+        try:
+            return _fetch_image_meta_cached(image_id)
+        except Exception:
+            continue
     return None
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def _fetch_trip_info_cached(trip_id: int) -> dict:
+    r = _api.get(f"{ESC_API_URL}/trip/{trip_id}/info", timeout=15)
+    r.raise_for_status()
+    return r.json()
+
+
+def fetch_trip_info(trip_id: int | None) -> dict | None:
+    """Trip facts for a photo's Trip tab: dates, members, miles, gain, journal."""
+    if not trip_id:
+        return None
+    try:
+        return _fetch_trip_info_cached(int(trip_id))
+    except Exception:
+        return None
 
 
 def _prefetch_images(ids: list[int], thumbs: bool = True, metas: bool = True):
@@ -282,6 +308,9 @@ def _prefetch_images(ids: list[int], thumbs: bool = True, metas: bool = True):
         init = None
     with ThreadPoolExecutor(max_workers=12, initializer=init) as ex:
         list(ex.map(lambda t: t[0](t[1]), tasks))
+        if metas:   # each photo's trip, once per trip (for the Trip tab)
+            trips = {(fetch_image_meta(i) or {}).get("trip_id") for i in ids} - {None}
+            list(ex.map(fetch_trip_info, trips))
 
 
 def _photo_caption(meta: dict | None, img_id: int) -> str:
@@ -297,49 +326,139 @@ def _photo_caption(meta: dict | None, img_id: int) -> str:
     return f"{name}{year}"
 
 
-def _photo_meta_markdown(meta: dict | None):
-    """Render photo metadata lines inside a popover."""
-    if not meta:
-        return
+def _queue_question(prompt: str, display: str, mode: str):
+    """Button callback inside a photo's 🔍 panel: ask a fixed question (answered
+    straight from the database) in the given mode - e.g. open a trip's journal
+    from the Photos page. main() picks it up on the rerun."""
+    st.session_state.queued_question = (prompt, display, mode)
+
+
+def _photo_tab(meta: dict):
+    """Dad's list (email 2026-12-01), in his order."""
     parts = []
-    if meta.get("trip"):
-        parts.append(f"**Trip:** {meta['trip']}")
-    if meta.get("photographer"):
-        parts.append(f"**Photographer:** {meta['photographer']}")
-    # Defensive: DB rows with NULL names used to yield None entries (join() crash)
-    people = [p for p in (meta.get("people") or []) if p]
+    def add(label, value):
+        if value:
+            parts.append(f"**{label}:** {value}")
+    add("File", meta.get("filename"))
+    add("Collection", meta.get("collection"))
+    add("Photographer", meta.get("photographer"))
+    add("Trip", meta.get("trip"))
+    add("Date taken", meta.get("date_taken"))
+    add("Subject", meta.get("subject"))
+    people = meta.get("people_detail")
+    if people is None:   # older backend: names only
+        people = [{"name": p} for p in (meta.get("people") or []) if p]
     if people:
-        parts.append(f"**People:** {', '.join(people)}")
-    if meta.get("admin_region"):
-        parts.append(f"**Region:** {meta['admin_region']}")
-    if meta.get("direction"):
-        parts.append(f"**Direction:** {meta['direction']}")
-    feats = meta.get("features")
-    if feats is None:   # older backend: plain location names
-        feats = [{"name": l} for l in (meta.get("locations") or []) if l]
+        add("People", "; ".join(
+            f"{n}. {p['name']}" + (f" ({p['quality']})" if p.get("quality") else "")
+            for n, p in enumerate(people, 1)))
+    vp = meta.get("viewpoint")
+    if vp:
+        bits = [f"{vp['lat']:.5f}, {vp['lon']:.5f}"]
+        if vp.get("elevation_ft"):
+            bits.append(f"{vp['elevation_ft']:,} ft")
+        if vp.get("where"):
+            bits.append(vp["where"])
+        add("Viewpoint", " · ".join(bits))
+    loc = meta.get("location")
+    if loc:
+        add("Location", loc["name"] + (f" ({loc['type']})" if loc.get("type") else "")
+            + (f" — {loc['proximity']}" if loc.get("proximity") else ""))
+    if parts:
+        st.markdown("  \n".join(parts))
+    feats = [f for f in (meta.get("features") or []) if f.get("name")]
     if feats:
-        names = [f"{f['name']} ({f['type']})" if f.get("type") else f["name"]
-                 for f in feats if f.get("name")]
-        parts.append(f"**Features:** {', '.join(names)}")
+        lines = []
+        for n, f in enumerate(feats, 1):
+            line = f"{n}. {f['name']}"
+            if f.get("type"):
+                line += f" ({f['type']})"
+            if f.get("view"):
+                line += f" — {f['view']}"
+            if f.get("distance"):
+                line += f" — {f['distance']} {f['compass']} ({f['bearing']}°)"
+            lines.append(line)
+        st.markdown("**Features** (left to right):\n\n" + "\n".join(lines))
+    parts = []
+    add("Direction", meta.get("direction"))
     species = meta.get("species") or []
     if species:
         names = []
         for sp in species:
             common, sci = sp.get("common"), sp.get("scientific")
-            if common and sci:
-                names.append(f"{common} (*{sci}*)")
-            else:
-                names.append(f"*{sci}*" if sci else common)
-        parts.append(f"**Species:** {', '.join(names)}")
-    rocks = [r for r in (meta.get("rocks") or []) if r]
-    if rocks:
-        parts.append(f"**Rock:** {', '.join(rocks)}")
-    if meta.get("quality"):
-        parts.append(f"**Quality:** {meta['quality']}")
+            names.append(f"{common} (*{sci}*)" if common and sci else (f"*{sci}*" if sci else common))
+        add("Species", ", ".join(names))
+    add("Rock", ", ".join(r for r in (meta.get("rocks") or []) if r))
+    add("Region", meta.get("admin_region"))
+    add("Quality", meta.get("quality"))
     if parts:
         st.markdown("  \n".join(parts))
-    else:
-        st.caption("No details recorded for this photo.")
+
+
+def _trip_tab(meta: dict, key: str):
+    trip_id = meta.get("trip_id")
+    info = fetch_trip_info(trip_id)
+    if not trip_id:
+        st.caption("This photo isn't linked to a trip.")
+        return
+    if not info:
+        st.caption("Trip details couldn't be loaded - try again in a moment.")
+        return
+    lines = [f"**{info['trip']}**"]
+    if info.get("start"):
+        lines.append(info["start"] if not info.get("end") or info["end"] == info["start"]
+                     else f"{info['start']} – {info['end']}")
+    if info.get("members"):
+        lines.append("**Trip members:** " + ", ".join(
+            m["name"] + (f" ({m['role'].replace('Trip ', '')})" if m.get("role") else "")
+            for m in info["members"]))
+    if info.get("miles") or info.get("ascended_ft"):
+        dist = []
+        if info.get("miles"):
+            dist.append(f"{info['miles']:,} miles")
+        if info.get("ascended_ft"):
+            dist.append(f"{info['ascended_ft']:,} ft up")
+        if info.get("descended_ft"):
+            dist.append(f"{info['descended_ft']:,} ft down")
+        lines.append("**Distance traveled:** " + " · ".join(dist))
+    if info.get("photos"):
+        lines.append(f"**Photos:** {info['photos']:,}")
+    st.markdown("  \n".join(lines))
+    busy = bool(st.session_state.get("pending_prompt"))
+    short = info["trip"].split("-", 1)[-1]
+    if info.get("has_journal"):
+        st.button("📖 Read the trip journal", key=f"{key}_journal", width="stretch", disabled=busy,
+                  on_click=_queue_question,
+                  args=(f"open journal trip {trip_id}", f"📖 Journal: {short}", "journals"))
+    if info.get("photos"):
+        st.button(f"📷 All {info['photos']:,} photos from this trip", key=f"{key}_tphotos",
+                  width="stretch", disabled=busy, on_click=_queue_question,
+                  args=(f"show photos from trip {trip_id}", f"📷 Photos: {short}", "photos"))
+    m_col, t_col = st.columns(2)
+    m_col.link_button("🗺️ Trip map", f"{ESC_MAP_URL}/map/{trip_id}", width="stretch")
+    t_col.link_button("🏔️ 3D terrain", f"{ESC_MAP_URL}/map3d/{trip_id}", width="stretch")
+
+
+def _file_tab(meta: dict):
+    rows = meta.get("file") or []
+    if not rows:
+        st.caption("No file details available (the file may not be on disk).")
+        return
+    st.markdown("  \n".join(f"**{r['label']}:** {r['value']}" for r in rows))
+
+
+def _photo_meta_markdown(meta: dict | None, key: str = "meta"):
+    """The 🔍 panel: Photo / Trip / File tabs."""
+    if not meta:
+        st.caption("Photo details couldn't be loaded just now. Close this and click 🔍 again.")
+        return
+    photo_tab, trip_tab, file_tab = st.tabs(["Photo", "Trip", "File"])
+    with photo_tab:
+        _photo_tab(meta)
+    with trip_tab:
+        _trip_tab(meta, key)
+    with file_tab:
+        _file_tab(meta)
 
 
 @st.dialog("Photo", width="large")
@@ -359,7 +478,9 @@ def _show_photo_map(lat: float, lon: float, caption: str,
     """Leaflet map (Street / Topo / Satellite) pinned at the photo's recorded
     coordinates. These are NOT GPS: they are the location of a place tagged on
     the photo, with an estimate of how far away the camera was."""
-    if place:
+    if place and place.startswith("viewpoint:"):
+        st.markdown(place.split(":", 1)[1])
+    elif place:
         away = f" — camera {proximity} away" if proximity else ""
         st.markdown(f"Pin is at **{place}**, a place tagged on this photo{away}. "
                     "Not an exact GPS position.")
@@ -395,7 +516,7 @@ def _photo_buttons(img_id: int, meta: dict | None, caption: str, key: str):
     info_col, full_col, map_col = st.columns(3, gap="small")
     with info_col:
         with st.popover("🔍", use_container_width=True, help="Photo info"):
-            _photo_meta_markdown(meta)
+            _photo_meta_markdown(meta, key=f"info_{key}")
     with full_col:
         if st.button("⛶", key=key, use_container_width=True, help="Full size"):
             _show_full_photo(img_id, caption)
@@ -404,7 +525,16 @@ def _photo_buttons(img_id: int, meta: dict | None, caption: str, key: str):
         has_coords = lat is not None and lon is not None
         if st.button("📍", key=f"map_{key}", use_container_width=True, disabled=not has_coords,
                      help="Approximate location on a map" if has_coords else "No location recorded"):
-            _show_photo_map(lat, lon, caption, meta.get("coord_place"), meta.get("coord_proximity"))
+            vp, loc = meta.get("viewpoint") or {}, meta.get("location") or {}
+            place = meta.get("coord_place")
+            if vp and not place:   # Dad's recorded viewpoint (not a tagged place)
+                where = " · ".join(x for x in (f"{vp['elevation_ft']:,} ft" if vp.get("elevation_ft") else "",
+                                               vp.get("where") or "") if x)
+                near = (f" Nearest named place: **{loc['name']}**"
+                        + (f" ({loc['proximity']})" if loc.get("proximity") else "") + ".") if loc else ""
+                place = (f"viewpoint:Pin is at the **viewpoint** recorded for this photo"
+                         + (f" ({where})" if where else "") + f".{near}")
+            _show_photo_map(lat, lon, caption, place, meta.get("coord_proximity"))
 
 
 def render_photo_browser(image_data: list[dict], msg_idx: int,
@@ -1005,7 +1135,6 @@ def main():
 
     # === FAMILY TREE MODE (no chat — standalone UI) ===
     if mode == "family_tree":
-        import streamlit.components.v1 as components
         start_id = (st.session_state.get("user") or {}).get("rdx_id") or 17
         full_url = f"{ESC_MAP_URL}/family/{start_id}"
         # CSS injected into the Streamlit page (not inside the component) so that
@@ -1162,6 +1291,21 @@ Ask questions about the Swayne family database in plain English — I'll query 1
     if prompt := st.container(key="esc_chat_box").chat_input(input_placeholder):
         submit(prompt)
         st.rerun()
+    queued = st.session_state.pop("queued_question", None)
+    if queued and not st.session_state.get("pending_prompt"):
+        q_prompt, q_display, q_mode = queued
+        submit(q_prompt, q_display)
+        st.session_state.pending_mode = q_mode
+        st.session_state.scroll_to_top = True
+    if st.session_state.pop("scroll_to_top", False):
+        # the answer appears at the top; the click was down in a photo gallery
+        components.html("""<script>
+const d = window.parent.document;
+for (const sel of ['[data-testid="stMain"]', '[data-testid="stAppViewContainer"]', 'section.main']) {
+  const el = d.querySelector(sel); if (el) el.scrollTo({top: 0, behavior: 'smooth'});
+}
+window.parent.scrollTo({top: 0, behavior: 'smooth'});
+</script>""", height=0)
 
     def _choice_button(c: dict, key: str):
         # Name on the first line, counts/dates smaller and gray underneath
@@ -1308,6 +1452,7 @@ Ask questions about the Swayne family database in plain English — I'll query 1
         spinner_text = "Querying the database..."
     if st.session_state.get("pending_prompt"):
         prompt = st.session_state.pop("pending_prompt")
+        req_mode = st.session_state.pop("pending_mode", mode)   # a 🔍-panel button may ask in another mode
         with st.chat_message("assistant"):
             label_slot = st.empty()   # filled once we know if it's an answer or a question back
             with st.spinner(spinner_text):
@@ -1316,13 +1461,13 @@ Ask questions about the Swayne family database in plain English — I'll query 1
                     for m in st.session_state.messages[:-1]
                     if m["role"] in ("user", "assistant")
                 ]
-                result = send_chat(prompt, history, mode=mode)
+                result = send_chat(prompt, history, mode=req_mode)
 
                 if result:
                     image_data = result.get("image_data", [])
-                    day_photos = result.get("day_photos", []) if mode == "journals" else []
+                    day_photos = result.get("day_photos", []) if req_mode == "journals" else []
                     new_msg_idx = len(st.session_state.messages)
-                    is_magazine = mode == "journals" and bool(image_data or day_photos)
+                    is_magazine = req_mode == "journals" and bool(image_data or day_photos)
 
                     map_trip_id = result.get("map_trip_id")
                     new_msg = {
