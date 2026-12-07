@@ -222,7 +222,7 @@ st.markdown("""
 def fetch_thumbnail(image_id: int) -> bytes | None:
     """Fetch a thumbnail (400px). Cached so reruns on Load More don't re-fetch."""
     try:
-        r = _api.get(f"{ESC_API_URL}/image/{image_id}", params={"size": "thumb"}, timeout=10)
+        r = _api.get(f"{ESC_API_URL}/image/{image_id}", params={"size": "thumb", "mark": 1}, timeout=10)
         if r.status_code == 200:
             return r.content
     except Exception:
@@ -475,6 +475,13 @@ def _show_full_photo(img_id: int, caption: str):
         st.caption("Full-size image unavailable")
 
 
+@st.dialog("Video", width="large")
+def _show_video(img_id: int, caption: str):
+    """A trip video. The browser streams it straight from the API, using the family sign-in cookie."""
+    st.video(f"{ESC_MAP_URL}/image/{img_id}/video", autoplay=True)
+    st.caption(caption)
+
+
 @st.dialog("Approximate photo location", width="large")
 def _show_photo_map(lat: float, lon: float, caption: str,
                     place: str | None = None, proximity: str | None = None):
@@ -514,14 +521,17 @@ L.marker([{lat}, {lon}]).addTo(map);
 
 
 def _photo_buttons(img_id: int, meta: dict | None, caption: str, key: str):
-    """Buttons under a thumbnail: 🔍 = info popover, ⛶ = full-size photo,
+    """Buttons under a thumbnail: 🔍 = info popover, ⛶ = full-size photo (▶ = play, for a video),
     📍 = map of where it was taken (disabled when no coordinates are recorded)."""
     info_col, full_col, map_col = st.columns(3, gap="small")
     with info_col:
         with st.popover("🔍", use_container_width=True, help="Photo info"):
             _photo_meta_markdown(meta, key=f"info_{key}")
     with full_col:
-        if st.button("⛶", key=key, use_container_width=True, help="Full size"):
+        if (meta or {}).get("video"):
+            if st.button("▶", key=key, type="primary", use_container_width=True, help="Play video"):
+                _show_video(img_id, caption)
+        elif st.button("⛶", key=key, use_container_width=True, help="Full size"):
             _show_full_photo(img_id, caption)
     with map_col:
         lat, lon = (meta or {}).get("lat"), (meta or {}).get("lon")
