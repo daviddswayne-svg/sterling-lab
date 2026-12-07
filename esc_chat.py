@@ -552,17 +552,25 @@ def _photo_buttons(img_id: int, meta: dict | None, caption: str, key: str):
 
 def render_photo_browser(image_data: list[dict], msg_idx: int,
                          label: str = None, expanded: bool = True):
-    """Lazy-loading photo gallery: 4-column thumbnail grid, 25 at a time. Skips off-disk images."""
-    if not image_data:
-        return
+    """The results' videos (if any) in their own section on top, then the photos."""
+    videos = [d for d in image_data if d.get("video")]
+    photos = [d for d in image_data if not d.get("video")]
+    if videos:
+        _render_media_grid(videos, f"{msg_idx}_v", f"🎬 Videos — {len(videos)}", expanded,
+                           first=8 if photos else 24, noun="videos")
+    if photos:
+        _render_media_grid(photos, f"{msg_idx}", label or f"📷 Photos — {len(photos)} found", expanded)
 
+
+def _render_media_grid(image_data: list[dict], msg_idx: str, expander_label: str, expanded: bool,
+                       first: int = 25, noun: str = "images"):
+    """Lazy-loading gallery: 4-column thumbnail grid, 25 at a time. Skips off-disk images."""
     count_key = f"shown_{msg_idx}"
     if count_key not in st.session_state:
-        st.session_state[count_key] = 25
+        st.session_state[count_key] = first
 
     total = len(image_data)
     shown = min(st.session_state[count_key], total)
-    expander_label = label or f"📷 Photos — {total} found"
 
     COLS = 4
     with st.expander(expander_label, expanded=expanded):
@@ -585,13 +593,13 @@ def render_photo_browser(image_data: list[dict], msg_idx: int,
             rendered += 1
 
         if rendered == 0:
-            st.caption("No images found on disk for this query.")
+            st.caption(f"No {noun} found on disk for this query.")
         else:
             st.caption(f"Showing {rendered} of {total}")
 
         if shown < total:
             remaining = total - shown
-            if st.button(f"Load 25 more ({remaining} remaining)", key=f"load_more_{msg_idx}"):
+            if st.button(f"Load {min(25, remaining)} more ({remaining} remaining)", key=f"load_more_{msg_idx}"):
                 st.session_state[count_key] = shown + 25
                 st.rerun()
 
@@ -720,7 +728,7 @@ def render_journal_magazine(response: str, day_photos: list[dict],
 
     # All trip photos expander at bottom (collapsed — journal text is primary)
     if all_image_data:
-        total = len(all_image_data)
+        total = sum(1 for d in all_image_data if not d.get("video"))
         render_photo_browser(
             all_image_data, msg_idx,
             label=f"📷 All Trip Photos — {total} on record",
