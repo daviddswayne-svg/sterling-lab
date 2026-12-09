@@ -1078,6 +1078,10 @@ def main():
     else:
         mode = "photos"
 
+    # Every trip with a replay, by year (page served by the ESC API, esc_replay_list.py)
+    st.sidebar.link_button("▶ Trip Replays", f"{ESC_MAP_URL}/map3d/replays", width="stretch",
+                           help="Every trip you can play as a 3D replay, listed by year")
+
     # Clear chat when mode changes
     if "active_mode" not in st.session_state:
         st.session_state.active_mode = mode
