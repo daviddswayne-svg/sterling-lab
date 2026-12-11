@@ -118,7 +118,7 @@
 <!-- DYNAMIC AGENT UPDATE ZONE -->
 <div class="bento-grid">
 <div class="bento-visual card-glow">
-<img alt="Safe Haven" class="hero-image" id="hero-image" src="/assets/bedrock_20261210-0601.png" style="display: block;"/>
+<img alt="Safe Haven" class="hero-image" id="hero-image" src="/assets/bedrock_20261211-0601.png" style="display: block;"/>
 </div>
 <!-- 2. Data Zone (Right) - PREVIOUSLY GRAPH, NOW INFO TEXT -->
 <div class="bento-data card-glow" style="background: linear-gradient(135deg, rgba(16, 24, 39, 0.8), rgba(0, 0, 0, 0.9)); border: 1px solid rgba(74, 144, 226, 0.2); padding: 1.5rem; display: flex; flex-direction: column; justify-content: center; gap: 1rem;">
@@ -128,7 +128,7 @@
 </div>
 <div class="vital-row" style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
 <span style="color: rgba(255,255,255,0.6); font-size: 0.9rem;">Inflation (CPI)</span>
-<span id="market-inflation-val" style="color: #f87171; font-weight: 700;">+4.1% ▲</span>
+<span id="market-inflation-val" style="color: #f87171; font-weight: 700;">+3.7% ▼</span>
 </div>
 <div class="vital-row" style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
 <span style="color: rgba(255,255,255,0.6); font-size: 0.9rem;">Catastrophe Risk</span>
@@ -136,19 +136,19 @@
 </div>
 <div class="vital-row" style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
 <span style="color: rgba(255,255,255,0.6); font-size: 0.9rem;">Yield (10Y)</span>
-<span id="market-yield-val" style="color: #34d399; font-weight: 700;">4.95%</span>
+<span id="market-yield-val" style="color: #34d399; font-weight: 700;">4.90%</span>
 </div>
 <div class="vital-row" style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
 <span style="color: rgba(255,255,255,0.6); font-size: 0.9rem;">Sector Alpha</span>
-<span id="market-sector-val" style="color: #34d399; font-weight: 700;">NEUTRAL</span>
+<span id="market-sector-val" style="color: #34d399; font-weight: 700;">POSITIVE</span>
 </div>
 <div class="vital-row" style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
 <span style="color: rgba(255,255,255,0.6); font-size: 0.9rem;">S&amp;P 500</span>
-<span id="market-sp500-val" style="color: #34d399; font-weight: 700;">+0.05% $724.75</span>
+<span id="market-sp500-val" style="color: #34d399; font-weight: 700;">-2.93% $703.50</span>
 </div>
 <div class="vital-row" style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
 <span style="color: rgba(255,255,255,0.6); font-size: 0.9rem;">Volatility (VIX)</span>
-<span id="market-volatility-val" style="color: #f87171; font-weight: 700;">21.7 (MODERATE)</span>
+<span id="market-volatility-val" style="color: #f87171; font-weight: 700;">26.1 (HIGH)</span>
 </div>
 <div class="vital-row" style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
 <span style="color: rgba(255,255,255,0.6); font-size: 0.9rem;">Reinsurance</span>
@@ -176,8 +176,8 @@
 <div class="bento-strategy card-glow" style="margin-top: 1.5rem;">
 <!-- Left Content -->
 <div style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
-<h2 class="hero-title" id="strategy-title">Securing Wealth Amidst Algorithmic Fragmentation</h2>
-<div class="hero-description" id="strategy-desc">As traditional market volatility intersects with emerging systemic fractures, Bedrock Insurance provides the structural resilience necessary to protect your global estate. We specialize in shielding high-net-worth portfolios from the rising tide of cyber-physical threats and escalating casualty pricing.</div>
+<h2 class="hero-title" id="strategy-title">Securing Wealth Amidst Fragmenting Global Systems</h2>
+<div class="hero-description" id="strategy-desc">In an era of heightened volatility and a surging VIX, we specialize in fortifying high-value portfolios against systemic shifts. Our approach prioritizes asset resilience, moving beyond traditional coverage to safeguard your real estate and casualty-exposed holdings against the persistent tail risks of an unpredictable macro landscape.</div>
 <div class="cta-row">
 <button class="cta-button" onclick="openInsuranceChat()">Get a Quote</button>
 <button class="cta-button secondary-cta">Contact Advisor</button>
@@ -186,10 +186,10 @@
 <!-- Right: live market snapshot. Rewritten by every staff meeting from real data (replaces a static mock chart). -->
 <div class="market-table-wrap">
 <div class="market-table-card">
-<div class="mt-head"><span>Market snapshot</span><span id="market-table-asof">As of Dec 10, 2026</span></div>
+<div class="mt-head"><span>Market snapshot</span><span id="market-table-asof">As of Dec 11, 2026</span></div>
 <table class="market-table">
 <thead><tr><th>Instrument</th><th class="mt-num">Level</th><th class="mt-num">1 day</th><th class="mt-num">1 month</th></tr></thead>
-<tbody id="market-table-body"><tr><td class="mt-name">S&amp;P 500<span class="mt-sym"> SPY</span></td><td class="mt-num">$724.75</td><td class="mt-num up">+0.05%</td><td class="mt-num down">-3.36%</td></tr><tr><td class="mt-name">Insurance sector<span class="mt-sym"> KIE</span></td><td class="mt-num">$63.81</td><td class="mt-num down">-0.64%</td><td class="mt-num down">-3.07%</td></tr><tr><td class="mt-name">Chubb<span class="mt-sym"> CB</span></td><td class="mt-num">$372.12</td><td class="mt-num down">-1.80%</td><td class="mt-num up">+0.82%</td></tr><tr><td class="mt-name">Progressive<span class="mt-sym"> PGR</span></td><td class="mt-num">$230.86</td><td class="mt-num down">-0.31%</td><td class="mt-num down">-0.38%</td></tr><tr><td class="mt-name">Aon<span class="mt-sym"> AON</span></td><td class="mt-num">$332.96</td><td class="mt-num down">-0.91%</td><td class="mt-num down">-1.00%</td></tr><tr><td class="mt-name">VIX (volatility)<span class="mt-sym"> VIX</span></td><td class="mt-num">21.71</td><td class="mt-num flat">+4.73%</td><td class="mt-num flat">+11.56%</td></tr><tr><td class="mt-name">10-yr Treasury yield<span class="mt-sym"> TNX</span></td><td class="mt-num">4.95%</td><td class="mt-num flat">+1 bps</td><td class="mt-num flat">-4 bps</td></tr><tr><td class="mt-name">Insurers vs S&amp;P 500<span class="mt-sym"> 1-MONTH</span></td><td class="mt-num">—</td><td class="mt-num na">—</td><td class="mt-num up">+0.3 pts</td></tr></tbody>
+<tbody id="market-table-body"><tr><td class="mt-name">S&amp;P 500<span class="mt-sym"> SPY</span></td><td class="mt-num">$703.50</td><td class="mt-num down">-2.93%</td><td class="mt-num down">-7.41%</td></tr><tr><td class="mt-name">Insurance sector<span class="mt-sym"> KIE</span></td><td class="mt-num">$61.82</td><td class="mt-num down">-3.12%</td><td class="mt-num down">-5.91%</td></tr><tr><td class="mt-name">Chubb<span class="mt-sym"> CB</span></td><td class="mt-num">$366.34</td><td class="mt-num down">-1.55%</td><td class="mt-num down">-1.08%</td></tr><tr><td class="mt-name">Progressive<span class="mt-sym"> PGR</span></td><td class="mt-num">$227.33</td><td class="mt-num down">-1.53%</td><td class="mt-num down">-2.65%</td></tr><tr><td class="mt-name">Aon<span class="mt-sym"> AON</span></td><td class="mt-num">$321.50</td><td class="mt-num down">-3.44%</td><td class="mt-num down">-4.47%</td></tr><tr><td class="mt-name">VIX (volatility)<span class="mt-sym"> VIX</span></td><td class="mt-num">26.11</td><td class="mt-num flat">-0.46%</td><td class="mt-num flat">+49.29%</td></tr><tr><td class="mt-name">10-yr Treasury yield<span class="mt-sym"> TNX</span></td><td class="mt-num">4.90%</td><td class="mt-num flat">-3 bps</td><td class="mt-num flat">-10 bps</td></tr><tr><td class="mt-name">Insurers vs S&amp;P 500<span class="mt-sym"> 1-MONTH</span></td><td class="mt-num">—</td><td class="mt-num na">—</td><td class="mt-num up">+1.5 pts</td></tr></tbody>
 </table>
 <div class="mt-foot">Source: Yahoo Finance. Refreshed by the staff meeting; not investment advice.</div>
 </div>
@@ -198,16 +198,16 @@
 <!-- 4. Editorial Zone (Bottom Cards) -->
 <div class="bento-editorial" style="margin-top: 1.5rem;">
 <div class="editorial-card">
-<h3 id="risk-title">Cyber-Physical Vulnerability</h3>
+<h3 id="risk-title">Mitigating Liability &amp; Litigation Surge</h3>
 <p id="risk-desc">The erosion of digital borders is no longer theoretical, as evidenced by recent high-profile breaches in global financial and unemployment systems. We deploy advanced identity protection and digital asset shielding to defend your legacy against increasingly sophisticated, automated cross-border adversaries.</p>
 </div>
 <div class="editorial-card">
 <h3 id="opp-title">Structural Asset Resilience</h3>
-<p id="opp-desc">In an era of rising construction costs and climate-driven volatility, liquidity alone is insufficient. Our bespoke coverage models focus on hardening physical property portfolios against escalating inflation and the rising costs of catastrophe-driven reconstruction.</p>
+<p id="opp-desc">As global markets diverge and technological sovereignty reshapes trade, we identify opportunities to pivot protection toward stable, high-value tangible assets. By focusing on defensive positioning in real estate and inflation-resistant structures, we help you navigate a landscape where the 10-year Treasury remains elevated and liquidity is paramount.</p>
 </div>
 <div class="editorial-card">
-<h3 id="insight-title">Macro-Economic Navigation</h3>
-<p id="insight-desc">With the VIX signaling heightened tension and 10-year Treasury yields climbing toward 4.95%, the landscape demands a shift from passive holding to active protection. We leverage deep-tier industry intelligence, including Swiss Re Sigma insights, to help you navigate a fragmenting world of sticky inflation and rising jury verdicts.</p>
+<h3 id="insight-title">Navigating Macroeconomic Uncertainty</h3>
+<p id="insight-desc">Current market indicators, including a 2.93% dip in the S&amp;P 500, demand a disciplined approach to catastrophe risk and tail-end events. Our intelligence-driven coverage leverages insights from the Swiss Re Institute to ensure your estate is prepared for the intensifying patterns of global climate and economic shocks.</p>
 </div>
 <div class="editorial-card" onclick="window.location.href='/audit/'" style="cursor:pointer; border-top-color: #f59e0b;">
 <h3 style="color: #f59e0b;">Forensic Audit Lab</h3>
