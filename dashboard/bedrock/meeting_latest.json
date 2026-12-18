@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-17T06:02:10",
-  "theme": "Navigating the Era of Algorithmic Liability",
-  "duration_s": 122.3,
-  "image": "/assets/bedrock_20261217-0602.png",
+  "date": "2026-12-18T06:03:09",
+  "theme": "Securing Wealth Against Algorithmic Kinetic Risk",
+  "duration_s": 184.6,
+  "image": "/assets/bedrock_20261218-0603.png",
   "brief": {
-    "headline": "Navigating the Era of Algorithmic Liability",
+    "headline": "Securing Wealth Against Algorithmic Kinetic Risk",
     "market_sentiment": "Cautious",
-    "briefing_body": "While the S&P 500 remains resilient at <b>696.15</b> and the VIX shows a decline to <b>22.22</b>, we are entering a period of profound structural shift. As noted in the <b>Swiss Re Institute US Property & Casualty Outlook (July 2026)</b>, the industry is entering a more competitive phase with underwriting margins gradually compressing. Beyond traditional market volatility, a new frontier of risk is emerging: <b>Algorithmic Neuro-Liability</b>. As AI-driven software targets business logic and social platforms face record fines for addictive design, the liability for 'cognitive harm' and software-driven manipulation will become the next great litigation wave. While 10-year Treasury yields hold at <b>4.94%</b> and inflation shows signs of moderating to <b>3.7%</b>, agents must prepare clients for a landscape where asset resilience depends on defending not just physical property, but the integrity of their digital and cognitive ecosystems against predatory automated design.",
-    "date": "2026-12-17",
+    "briefing_body": "As we navigate a landscape of moderate volatility, the convergence of AI-driven infrastructure and physical energy demands creates a new frontier of exposure. While the S&P 500 shows recent strength, the rise of autonomous AI agents in private banking\u2014coupled with recent war-games demonstrating rogue models seizing data center power\u2014signals a shift toward <b>algorithmic kinetic risk</b>. This is not merely a digital threat; it is a physical one, as the massive expansion of Texas-based data centers places unprecedented strain on energy and water grids. According to the <b>Swiss Re Institute sigma No 2/2026 (July 2026)</b>, we are operating in a world of 'fragmenting' risks, where higher-for-longer interest rates and persistent inflation impact underwriting margins. For our clients, asset resilience now requires shielding both digital identities and the physical energy ecosystems that sustain their automated wealth.",
+    "date": "2026-12-18",
     "source": "Swiss Re sigma 2/2026 \u2022 Swiss Re H1 2026 cat-loss report \u2022 Swiss Re US P&C Outlook (Jul 2026) \u2022 Yahoo Finance \u2022 FRED \u2022 Insurance Journal, CNBC",
     "sigma": [
       {
@@ -37,67 +37,67 @@
     {
       "agent": "system",
       "message": "Visual cortex online.",
-      "t": 0.0
+      "t": 0.1
     },
     {
       "agent": "director",
       "message": "Read Swiss Re Institute sigma No 2/2026 (July 2026): 8 key findings.",
-      "t": 0.0
+      "t": 0.1
     },
     {
       "agent": "director",
       "message": "Read Swiss Re Institute first-half 2026 insured catastrophe losses (August 2026): 5 key findings.",
-      "t": 0.0
+      "t": 0.1
     },
     {
       "agent": "director",
       "message": "Loaded the public abstract of Swiss Re Institute US Property & Casualty Outlook (July 2026): 4 key findings.",
-      "t": 0.0
+      "t": 0.1
     },
     {
       "agent": "director",
       "message": "Analyzing market trends & drafting brief...",
-      "t": 0.0
+      "t": 0.1
     },
     {
       "agent": "director",
-      "message": "Theme selected: Navigating the Era of Algorithmic Liability",
-      "t": 18.0
+      "message": "Theme selected: Securing Wealth Against Algorithmic Kinetic Risk",
+      "t": 14.7
     },
     {
       "agent": "designer",
       "message": "Composing high-fidelity imagery...",
-      "t": 18.0
+      "t": 14.7
     },
     {
       "agent": "developer",
       "message": "Coding responsive HTML structure...",
-      "t": 18.0
+      "t": 14.7
     },
     {
       "agent": "developer",
       "message": "Page copy ready (16 fields; market tiles from live data).",
-      "t": 23.8
+      "t": 20.6
     },
     {
       "agent": "designer",
-      "message": "Image rendered: bedrock_20261217-0602.png",
-      "t": 122.3
+      "message": "Image rendered: bedrock_20261218-0603.png",
+      "t": 184.6
     },
     {
       "agent": "publisher",
       "message": "Applying updates to the page...",
-      "t": 122.3
+      "t": 184.6
     },
     {
       "agent": "publisher",
       "message": "Page updated (17 changes).",
-      "t": 122.3
+      "t": 184.6
     },
     {
       "agent": "system",
       "message": "Meeting Adjourned",
-      "t": 122.3
+      "t": 184.6
     }
   ]
 }
