@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-25T06:02:54",
-  "theme": "Navigating the Era of Synthetic Fragility",
-  "duration_s": 167.5,
-  "image": "/assets/bedrock_20261225-0602.png",
+  "date": "2026-12-26T06:02:50",
+  "theme": "Securing Value Amidst Algorithmic Fragility",
+  "duration_s": 163.7,
+  "image": "/assets/bedrock_20261226-0602.png",
   "brief": {
-    "headline": "Navigating the Era of Synthetic Fragility",
+    "headline": "Securing Value Amidst Algorithmic Fragility",
     "market_sentiment": "Cautious",
-    "briefing_body": "As we conclude 2026, the financial landscape presents a deceptive calm. While the <b>S&P 500</b> stands at <b>740.23</b> and the <b>VIX</b> has plummeted to <b>14.82</b>, signaling low volatility, beneath this surface lies a profound shift in asset vulnerability. We are entering the age of <b>'Algorithmic Identity Erasure'</b>, where deep-fake orchestration can liquidate digital estates and devalue physical holdings through manufactured reputational collapse. As noted in the <b>Swiss Re Institute US Property & Casualty Outlook (July 2026)</b>, the industry is entering a more competitive phase with compressed margins. This mirrors the rising difficulty in protecting high-value assets from non-physical, computational strikes. While <b>10-year Treasury yields</b> remain firm at <b>5.03%</b> and inflation cools toward <b>3.7%</b>, the true risk is the erosion of the 'verifiable self.' Agents must pivot clients toward <b>biometric-cryptographic redundancies</b> to ensure estate continuity against autonomous, non-human adversaries.",
-    "date": "2026-12-25",
+    "briefing_body": "As we enter the final days of 2026, the market presents a deceptive calm. While the <b>S&P 500</b> shows strength and the <b>VIX</b> has plummeted, do not mistake low volatility for low risk. We are witnessing a divergence: while <b>US inflation</b> has decelerated to <b>3.7%</b>, the rise of <b>weaponized AI</b> introduces a new tier of cyber-physical threats that traditional hedges cannot capture. Per the <b>Swiss Re Institute US Property & Casualty Outlook (July 2026)</b>, the industry is entering a <b>more competitive phase</b> with <b>underwriting margins gradually compressing</b>. For our clients, the imperative is shifting from mere liquidity to <b>algorithmic resilience</b>. We must look beyond physical assets to protect against <b>large jury awards</b> and <b>rising litigation costs</b> that continue to exert upward pressure on liability premiums. The era of passive protection is over; the era of proactive, intelligent defense has begun.",
+    "date": "2026-12-26",
     "source": "Swiss Re sigma 2/2026 \u2022 Swiss Re H1 2026 cat-loss report \u2022 Swiss Re US P&C Outlook (Jul 2026) \u2022 Yahoo Finance \u2022 FRED \u2022 Insurance Journal, CNBC",
     "sigma": [
       {
@@ -61,43 +61,43 @@
     },
     {
       "agent": "director",
-      "message": "Theme selected: Navigating the Era of Synthetic Fragility",
-      "t": 9.9
+      "message": "Theme selected: Securing Value Amidst Algorithmic Fragility",
+      "t": 9.0
     },
     {
       "agent": "designer",
       "message": "Composing high-fidelity imagery...",
-      "t": 9.9
+      "t": 9.0
     },
     {
       "agent": "developer",
       "message": "Coding responsive HTML structure...",
-      "t": 9.9
+      "t": 9.0
     },
     {
       "agent": "developer",
       "message": "Page copy ready (16 fields; market tiles from live data).",
-      "t": 15.8
+      "t": 14.4
     },
     {
       "agent": "designer",
-      "message": "Image rendered: bedrock_20261225-0602.png",
-      "t": 167.5
+      "message": "Image rendered: bedrock_20261226-0602.png",
+      "t": 163.7
     },
     {
       "agent": "publisher",
       "message": "Applying updates to the page...",
-      "t": 167.5
+      "t": 163.7
     },
     {
       "agent": "publisher",
       "message": "Page updated (17 changes).",
-      "t": 167.5
+      "t": 163.7
     },
     {
       "agent": "system",
       "message": "Meeting Adjourned",
-      "t": 167.5
+      "t": 163.7
     }
   ]
 }
