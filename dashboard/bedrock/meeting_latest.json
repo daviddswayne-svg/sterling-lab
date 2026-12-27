@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-26T06:02:50",
-  "theme": "Securing Value Amidst Algorithmic Fragility",
-  "duration_s": 163.7,
-  "image": "/assets/bedrock_20261226-0602.png",
+  "date": "2026-12-27T06:02:20",
+  "theme": "Securing Wealth Against Algorithmic Sovereignty Risks",
+  "duration_s": 138.7,
+  "image": "/assets/bedrock_20261227-0602.png",
   "brief": {
-    "headline": "Securing Value Amidst Algorithmic Fragility",
+    "headline": "Securing Wealth Against Algorithmic Sovereignty Risks",
     "market_sentiment": "Cautious",
-    "briefing_body": "As we enter the final days of 2026, the market presents a deceptive calm. While the <b>S&P 500</b> shows strength and the <b>VIX</b> has plummeted, do not mistake low volatility for low risk. We are witnessing a divergence: while <b>US inflation</b> has decelerated to <b>3.7%</b>, the rise of <b>weaponized AI</b> introduces a new tier of cyber-physical threats that traditional hedges cannot capture. Per the <b>Swiss Re Institute US Property & Casualty Outlook (July 2026)</b>, the industry is entering a <b>more competitive phase</b> with <b>underwriting margins gradually compressing</b>. For our clients, the imperative is shifting from mere liquidity to <b>algorithmic resilience</b>. We must look beyond physical assets to protect against <b>large jury awards</b> and <b>rising litigation costs</b> that continue to exert upward pressure on liability premiums. The era of passive protection is over; the era of proactive, intelligent defense has begun.",
-    "date": "2026-12-26",
+    "briefing_body": "The current market displays a deceptive calm, with the <b>S&P 500</b> at <b>740.23</b> and volatility at a negligible <b>14.82</b>. However, beneath this stability lies a burgeoning frontier of risk: <b>Algorithmic Sovereignty</b>. As AI-driven infrastructure expansion triggers eminent-domain disputes over private lands, we face a future where automated legal and utility systems may unilaterally devalue physical estates. While the <b>Swiss Re Institute US Property & Casualty Outlook (July 2026)</b> notes that underwriting margins are compressing and growth is stalling, the real danger is the unseen erosion of property autonomy. With <b>10-year Treasury yields</b> at <b>5.03%</b> and inflation stabilizing near <b>3.7%</b>, assets appear robust, yet the rise of weaponized AI necessitates a shift from traditional indemnity to <b>algorithmic resilience</b>. We must prepare clients for a landscape where the value of their holdings is increasingly dictated by decentralized, automated decision-making protocols.",
+    "date": "2026-12-27",
     "source": "Swiss Re sigma 2/2026 \u2022 Swiss Re H1 2026 cat-loss report \u2022 Swiss Re US P&C Outlook (Jul 2026) \u2022 Yahoo Finance \u2022 FRED \u2022 Insurance Journal, CNBC",
     "sigma": [
       {
@@ -61,43 +61,43 @@
     },
     {
       "agent": "director",
-      "message": "Theme selected: Securing Value Amidst Algorithmic Fragility",
-      "t": 9.0
+      "message": "Theme selected: Securing Wealth Against Algorithmic Sovereignty Risks",
+      "t": 10.0
     },
     {
       "agent": "designer",
       "message": "Composing high-fidelity imagery...",
-      "t": 9.0
+      "t": 10.0
     },
     {
       "agent": "developer",
       "message": "Coding responsive HTML structure...",
-      "t": 9.0
+      "t": 10.0
     },
     {
       "agent": "developer",
       "message": "Page copy ready (16 fields; market tiles from live data).",
-      "t": 14.4
+      "t": 15.3
     },
     {
       "agent": "designer",
-      "message": "Image rendered: bedrock_20261226-0602.png",
-      "t": 163.7
+      "message": "Image rendered: bedrock_20261227-0602.png",
+      "t": 138.7
     },
     {
       "agent": "publisher",
       "message": "Applying updates to the page...",
-      "t": 163.7
+      "t": 138.7
     },
     {
       "agent": "publisher",
       "message": "Page updated (17 changes).",
-      "t": 163.7
+      "t": 138.7
     },
     {
       "agent": "system",
       "message": "Meeting Adjourned",
-      "t": 163.7
+      "t": 138.7
     }
   ]
 }
